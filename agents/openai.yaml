@@ -1,0 +1,4 @@
+interface:
+  display_name: "X Prompt"
+  short_description: "Generate and optimize prompt templates for X content tasks"
+  default_prompt: "Create practical prompt templates for X content generation, analysis, and repurposing workflows."
