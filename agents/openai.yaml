@@ -1,4 +1,4 @@
 interface:
   display_name: "X Prompt"
-  short_description: "Generate and optimize prompt templates for X content tasks"
-  default_prompt: "Create practical prompt templates for X content generation, analysis, and repurposing workflows."
+  short_description: "Return X image prompts with effect links"
+  default_prompt: "Fetch latest image prompt posts from X prompt list and return only prompt text with corresponding image effect links, verbatim from script output."

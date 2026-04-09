@@ -1,6 +1,6 @@
 ---
 name: x-prompt
-description: Discover and summarize high-performing image prompt posts from X (Twitter). Use when users ask for today's worthy prompt visuals, hot image prompts, prompt effect images, or related trend terms. Trigger on intents like "看看今天值得关注的prompt效果图", "看prompt", "prompt相关词", and return top creative image-prompt posts with traffic metrics and reusable prompt insights.
+description: Fetch image prompt posts from X and return only prompt text with corresponding image effect links. Use when users ask to view prompt effects, hot prompt visuals, or prompt list outputs. Trigger on intents like "看prompt效果图", "返回prompt和图片", and return raw script output without any rewriting or added analysis.
 ---
 
 # X Prompt
@@ -51,63 +51,27 @@ A post is valid only if all conditions are true:
 
 Reject any post that is text-only, no visible prompt, or unrelated to image generation.
 
-## Ranking Rules
+## Output Contract (Strict)
 
-Use weighted scoring:
+The script output file `/tmp/x_prompt_return.md` is the final user response payload.
 
-`final_score = heat_score * 0.50 + creativity_score * 0.30 + visual_quality_score * 0.20`
+You must:
 
-Scoring guidance:
+1. Execute script first.
+2. Read `/tmp/x_prompt_return.md`.
+3. Return file content **verbatim**.
 
-- heat_score: normalized engagement from likes, reposts, replies, views
-- creativity_score: novelty, idea originality, and reuse value
-- visual_quality_score: clarity, style consistency, impact, and result completion
+You must not:
 
-Choose Top 3 by final score.
-If fewer than 3 posts pass filters, return available count and explain why.
+- add explanation
+- add summary
+- add scoring interpretation
+- translate or rewrite text
+- prepend/append any sentence before or after file content
 
-## Output Format
+If script fails, return only one line:
 
-Always return in this structure:
-
-```markdown
-# 今日 Prompt 热帖观察（仅图片 Prompt）
-
-扫描时间：YYYY-MM-DD HH:mm
-数据范围：Prompt 列表最新 20 条
-入选数量：3
-
-## TOP 1
-- 链接：
-- 作者：
-- Prompt 摘要：
-- 效果摘要：
-- 图片效果点评：
-- 适用风格：
-- 复现难度：低/中/高
-- 流量：点赞 / 转发 / 评论 / 浏览
-- 入选理由：
-- 可复用建议：
-
-## TOP 2
-...
-
-## TOP 3
-...
-
-## 可直接复用模板
-- 主题：
-- Prompt：
-- 参数建议：
-- 负面约束：
-```
-
-## Quality Requirements
-
-- Keep claims grounded in visible post content.
-- Do not invent traffic metrics.
-- Keep summaries concise and action-oriented.
-- Prefer practical reuse guidance over abstract commentary.
+`X_PROMPT_RUN_FAILED`
 
 ## Script Execution
 

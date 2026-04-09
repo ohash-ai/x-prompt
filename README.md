@@ -77,9 +77,10 @@ cp -r . ~/.openclaw/skills/x-prompt
 
 ## 返回格式（最终）
 
-脚本最终输出为以下结构，不带评分分析：
+脚本最终输出为以下结构，不带评分分析，并带哨兵标记：
 
 ```markdown
+<<<X_PROMPT_RESULT_START>>>
 # Prompt 与图片效果
 
 来源：...
@@ -89,7 +90,10 @@ Prompt：<完整 prompt 文本>
 图片效果：
 - https://...
 - https://...
+<<<X_PROMPT_RESULT_END>>>
 ```
+
+在小龙虾中，必须要求“逐字返回 `/tmp/x_prompt_return.md` 文件内容”，不要二次改写。
 
 ---
 

@@ -275,6 +275,7 @@ def difficulty(ptxt: str) -> str:
 
 def build_xlx_output(top: List[Scored], source_url: str) -> str:
     lines = [
+        "<<<X_PROMPT_RESULT_START>>>",
         "# Prompt 与图片效果",
         "",
         f"来源：{source_url}",
@@ -293,6 +294,7 @@ def build_xlx_output(top: List[Scored], source_url: str) -> str:
         for url in media_urls:
             lines.append(f"- {url}")
         lines.append("")
+    lines.append("<<<X_PROMPT_RESULT_END>>>")
     return "\n".join(lines).strip() + "\n"
 
 
@@ -336,9 +338,11 @@ def main() -> None:
 
     if not kept:
         report = (
-            "# Prompt 与图片效果\n\n"
+            "<<<X_PROMPT_RESULT_START>>>\n"
+            + "# Prompt 与图片效果\n\n"
             + f"来源：{source_url}\n\n"
             + "未找到满足条件的图片 Prompt 帖子。\n"
+            + "<<<X_PROMPT_RESULT_END>>>\n"
         )
         Path(args.output).write_text(report, encoding="utf-8")
         return
