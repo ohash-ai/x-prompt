@@ -1,6 +1,6 @@
 ---
 name: x-prompt
-description: Fetch image prompt posts from X and return only prompt text with corresponding image effect links. Use when users ask to view prompt effects, hot prompt visuals, or prompt list outputs. Trigger on intents like "看prompt效果图", "返回prompt和图片", and return raw script output without any rewriting or added analysis.
+description: Fetch image prompt posts from X and return only prompt text with corresponding image effect links. Use when users ask to view prompt effects or return prompt+images. Use default list URL automatically; if user provides a list URL, use the user-provided URL.
 ---
 
 # X Prompt
@@ -12,15 +12,16 @@ Only process image prompt posts. Exclude text-only prompts and non-image prompt 
 
 ## Trigger Rules
 
-Trigger this skill when the user intent matches prompt discovery and trend scanning, such as:
+Trigger this skill on short intents like:
 
-- 今天值得关注的 prompt 效果图
 - 看 prompt
-- prompt 相关词
-- 今日 prompt 热帖
-- 图片 prompt 案例
+- prompt 效果图
+- 返回 prompt 和图片
 
-If intent is unclear, assume image-prompt discovery by default.
+Default behavior:
+
+- If user gives `list url`, use that URL.
+- If user does not give URL, use built-in default prompt list URL.
 
 ## Fixed Workflow
 
@@ -80,6 +81,12 @@ If script fails, return only one line:
 ## Script Execution
 
 Run the live workflow directly:
+
+```bash
+python3 scripts/run_x_prompt_now.py --headless
+```
+
+Optional override:
 
 ```bash
 python3 scripts/run_x_prompt_now.py --headless --list-url "https://x.com/i/lists/<your_list_id>"

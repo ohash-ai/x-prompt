@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 
 COOKIE_STATE = Path.home() / ".x-content-skill" / "cookies" / "default.json"
 X_LISTS_URL = "https://x.com/i/lists"
+DEFAULT_LIST_URL = "https://x.com/i/lists/2042141582066118859"
 SEARCH_QUERY = '(prompt OR 提示词) (midjourney OR flux OR sdxl OR "stable diffusion") -"writing prompt" -"code prompt" filter:images'
 SEARCH_URL = "https://x.com/search?q=" + quote(SEARCH_QUERY) + "&src=typed_query&f=live"
 
@@ -34,7 +35,11 @@ class Scored:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Fetch prompt posts from X list and return prompt + image URLs.")
-    parser.add_argument("--list-url", default="", help="Explicit X list URL, e.g. https://x.com/i/lists/<id>")
+    parser.add_argument(
+        "--list-url",
+        default=DEFAULT_LIST_URL,
+        help="X list URL. Uses built-in default if not specified.",
+    )
     parser.add_argument("--list-name", default="prompt", help="List name keyword used on lists page")
     parser.add_argument("--allow-search-fallback", action="store_true", help="Fallback to search when list is not found")
     parser.add_argument("--headless", action="store_true", help="Run browser in headless mode")

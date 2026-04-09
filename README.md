@@ -57,6 +57,10 @@ cp -r . ~/.openclaw/skills/x-prompt
 - `/tmp/x_prompt_return.md`（小龙虾可直接返回）
 - `/tmp/x_prompt_live_posts.json`（原始抓取数据）
 
+默认会使用内置列表 URL：
+
+`https://x.com/i/lists/2042141582066118859`
+
 ### 指定你的真实列表 URL（推荐）
 
 ```bash
