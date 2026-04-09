@@ -69,6 +69,10 @@ You must not:
 - translate or rewrite text
 - prepend/append any sentence before or after file content
 
+Rendering rule:
+- keep markdown image tags as-is: `![alt](url)`
+- do not convert image tags to plain links
+
 If script fails, return only one line:
 
 `X_PROMPT_RUN_FAILED`

@@ -291,8 +291,8 @@ def build_xlx_output(top: List[Scored], source_url: str) -> str:
         lines.append(ptxt)
         lines.append("```")
         lines.append("图片效果：")
-        for url in media_urls:
-            lines.append(f"- {url}")
+        for idx, url in enumerate(media_urls, start=1):
+            lines.append(f"- ![effect-{i}-{idx}]({url})")
         lines.append("")
     lines.append("<<<X_PROMPT_RESULT_END>>>")
     return "\n".join(lines).strip() + "\n"

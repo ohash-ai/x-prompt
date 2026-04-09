@@ -88,8 +88,8 @@ cp -r . ~/.openclaw/skills/x-prompt
 ## 1
 Prompt：<完整 prompt 文本>
 图片效果：
-- https://...
-- https://...
+- ![effect-1-1](https://...)
+- ![effect-1-2](https://...)
 <<<X_PROMPT_RESULT_END>>>
 ```
 
